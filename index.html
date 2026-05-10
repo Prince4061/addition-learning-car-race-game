@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Shooter Race - Blast Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+
+<div id="game-container">
+    <div id="level-text" class="level-up-text game-font">LEVEL UP!</div>
+
+    <!-- UI Header -->
+    <div class="absolute top-0 left-0 w-full z-50">
+        <div class="ui-panel flex justify-between items-center">
+            <div class="text-center">
+                <p class="text-[10px] text-blue-300 font-bold uppercase">Score</p>
+                <p id="score-display" class="text-xl font-bold">0</p>
+            </div>
+            <div id="question-box" class="game-font">? + ?</div>
+            <div class="text-center">
+                <p class="text-[10px] text-red-300 font-bold uppercase">Lives</p>
+                <div id="lives-display" class="text-lg">❤️❤️❤️</div>
+            </div>
+        </div>
+        <div class="bg-blue-600/20 text-center py-1 text-[10px] text-blue-200 font-bold uppercase">LEVEL: <span id="level-display">1</span></div>
+    </div>
+
+    <div id="road-lines-container"></div>
+    <div id="player-car" class="car">
+        <svg viewBox="0 0 60 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="5" y="10" width="50" height="80" rx="12" fill="#ef4444"/>
+            <rect x="10" y="5" width="40" height="90" rx="10" fill="#dc2626"/>
+            <rect x="15" y="25" width="30" height="30" rx="5" fill="#1e293b"/>
+            <path d="M18 30 L42 30 L38 45 L22 45 Z" fill="#94a3b8"/>
+            <rect x="0" y="15" width="8" height="20" rx="2" fill="#0f172a"/>
+            <rect x="52" y="15" width="8" height="20" rx="2" fill="#0f172a"/>
+            <rect x="0" y="65" width="8" height="20" rx="2" fill="#0f172a"/>
+            <rect x="52" y="65" width="8" height="20" rx="2" fill="#0f172a"/>
+            <rect x="25" y="0" width="10" height="15" rx="2" fill="#475569"/>
+        </svg>
+    </div>
+
+    <div id="obstacles-container"></div>
+    <div id="bullets-container"></div>
+    <div id="effects-container"></div>
+
+    <!-- Controls -->
+    <div class="absolute bottom-8 left-0 w-full flex justify-between px-6 z-50">
+        <div class="flex gap-4">
+            <button onmousedown="moveCar(0)" ontouchstart="moveCar(0)" class="bg-slate-700/50 p-6 rounded-2xl border-2 border-white/20 active:scale-95">
+                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M15 19l-7-7 7-7"></path></svg>
+            </button>
+            <button onmousedown="moveCar(1)" ontouchstart="moveCar(1)" class="bg-slate-700/50 p-6 rounded-2xl border-2 border-white/20 active:scale-95">
+                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+        </div>
+        <button onmousedown="fireBullet()" ontouchstart="fireBullet()" class="shoot-btn p-8 rounded-full text-white font-bold text-xl active:scale-90 transition-transform uppercase italic">
+            FIRE!
+        </button>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" class="absolute inset-0 bg-slate-900/95 flex items-center justify-center z-[100] text-center p-6">
+        <div class="bg-slate-800 border-4 border-yellow-500 p-8 rounded-[40px] shadow-2xl">
+            <h1 id="overlay-title" class="text-4xl font-bold text-white mb-2 game-font uppercase">MATH SHOOTER</h1>
+            <p id="overlay-msg" class="text-blue-300 mb-8 font-bold">Sahi Jawab Ko SHOOT Karo!</p>
+            <button onclick="startGame()" class="bg-yellow-500 text-slate-900 font-black py-4 px-12 rounded-2xl text-2xl shadow-[0_8px_0_#a16207]">PLAY NOW</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
